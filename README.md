@@ -150,6 +150,7 @@ cargo run --example multi_format
 
 ## Supported Cameras
 
-- Raspberry Pi Camera Module 3 (IMX708 sensor)
+- Raspberry Pi Camera Module 3 (IMX708 sensor, up to 4608×2592)
+- Raspberry Pi HQ Camera (IMX477 sensor, up to 4056×3040)
 - Any V4L2-compatible camera
 - USB webcams
