@@ -1,6 +1,13 @@
 #!/bin/sh
+set -e
 
 # Run clippy to check for errors
 # Using cargo clippy for local checks (faster)
 # CI will run cross clippy for aarch64-specific checks
 cargo clippy -- -D warnings
+
+# Keep proprietary identifiers and secrets out of this public repository.
+# Lives here rather than in .git/hooks/pre-commit because cargo-husky's
+# user-hooks mode reinstalls this file over anything written there.
+command -v projctl >/dev/null 2>&1 || { echo "pre-commit: projctl is not on PATH" >&2; exit 2; }
+exec projctl guard hook pre-commit "$@"

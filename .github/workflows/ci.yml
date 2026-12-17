@@ -44,7 +44,7 @@ jobs:
         sudo v4l2-ctl --list-devices
 
     - name: Run integration tests
-      run: sudo -E env "PATH=$PATH" cargo test --features integration -- --test-threads=1
+      run: sudo env "PATH=$PATH" "HOME=$HOME" "CARGO_HOME=$CARGO_HOME" "RUSTUP_HOME=${RUSTUP_HOME:-$HOME/.rustup}" cargo test --features integration -- --test-threads=1
 
     - name: Cleanup
       if: always()
